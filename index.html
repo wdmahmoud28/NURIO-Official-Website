@@ -1,239 +1,559 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NURIO is a technology company building innovative digital solutions for education and a brighter future.">
-  <title>NURIO | Technology for a Brighter Future</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NURIO - Technology for a brighter future.">
+<title>NURIO | Technology for a Brighter Future</title>
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #080d1c;
-      color: white;
-      line-height: 1.6;
-    }
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-    header {
-      padding: 22px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #202b43;
-    }
+<style>
+:root {
+  --bg: #080d1b;
+  --surface: #101a30;
+  --text: #f5f7ff;
+  --muted: #aab5ca;
+  --purple: #875cff;
+  --blue: #29b6f6;
+  --line: rgba(255,255,255,.1);
+}
 
-    .logo {
-      font-size: 30px;
-      font-weight: 900;
-      letter-spacing: 3px;
-      color: #fff;
-    }
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-    .logo span {
-      color: #a78bfa;
-    }
+html { scroll-behavior: smooth; }
 
-    nav a {
-      color: #d7dcef;
-      text-decoration: none;
-      margin-left: 22px;
-      font-size: 14px;
-    }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.7;
+}
 
-    .hero {
-      min-height: 80vh;
-      padding: 100px 8%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      background:
-        radial-gradient(circle at 80% 30%, #34266a 0, transparent 35%),
-        #080d1c;
-    }
+body.ar {
+  font-family: 'Cairo', sans-serif;
+  direction: rtl;
+}
 
-    .tag {
-      color: #b7a4ff;
-      letter-spacing: 3px;
-      font-size: 13px;
-      margin-bottom: 20px;
-    }
+a { color: inherit; text-decoration: none; }
 
-    h1 {
-      font-size: clamp(45px, 8vw, 85px);
-      line-height: 1.1;
-      max-width: 800px;
-    }
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
 
-    h1 span {
-      color: #a78bfa;
-    }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,13,27,.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--line);
+}
 
-    .hero p {
-      max-width: 580px;
-      color: #b8c1d6;
-      margin: 25px 0;
-      font-size: 17px;
-    }
+.nav {
+  min-height: 78px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
 
-    .btn {
-      display: inline-block;
-      background: #8464e8;
-      color: white;
-      padding: 14px 27px;
-      border-radius: 8px;
-      text-decoration: none;
-      width: fit-content;
-      font-weight: bold;
-    }
+.logo {
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  background: linear-gradient(90deg,#fff,#a78bfa,#38bdf8);
+  -webkit-background-clip: text;
+  color: transparent;
+}
 
-    section {
-      padding: 80px 8%;
-    }
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
 
-    .section-title {
-      font-size: 35px;
-      margin-bottom: 18px;
-    }
+.nav-links a {
+  color: var(--muted);
+  font-size: 14px;
+  transition: .3s;
+}
 
-    .about p {
-      color: #b8c1d6;
-      max-width: 700px;
-    }
+.nav-links a:hover { color: white; }
 
-    .products {
-      background: #10182b;
-    }
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
 
-    .product-card {
-      margin-top: 30px;
-      padding: 30px;
-      max-width: 500px;
-      background: #19243c;
-      border: 1px solid #303c5b;
-      border-radius: 15px;
-    }
+.lang-btn, .menu-btn {
+  border: 1px solid var(--line);
+  color: white;
+  background: var(--surface);
+  padding: 9px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+}
 
-    .product-card h3 {
-      font-size: 25px;
-      color: #b7a4ff;
-    }
+.menu-btn { display: none; }
 
-    .product-card p {
-      color: #b8c1d6;
-      margin: 12px 0;
-    }
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 35%,rgba(115,70,255,.2),transparent 55%),
+    radial-gradient(ellipse at 80% 80%,rgba(0,174,255,.12),transparent 45%);
+}
 
-    footer {
-      text-align: center;
-      padding: 30px;
-      color: #9ca8c0;
-      border-top: 1px solid #202b43;
-    }
+.hero-content {
+  max-width: 850px;
+  margin: auto;
+  padding: 90px 0;
+}
 
-    @media(max-width: 600px) {
-      header {
-        flex-direction: column;
-        gap: 15px;
-      }
+.tag {
+  display: inline-block;
+  padding: 8px 18px;
+  border: 1px solid rgba(135,92,255,.4);
+  border-radius: 30px;
+  color: #c4b5fd;
+  font-size: 13px;
+  margin-bottom: 28px;
+}
 
-      nav a {
-        margin: 0 7px;
-        font-size: 12px;
-      }
+.hero h1 {
+  font-size: clamp(65px,14vw,130px);
+  font-weight: 900;
+  letter-spacing: 8px;
+  line-height: 1.15;
+  background: linear-gradient(100deg,#fff 15%,#a78bfa 55%,#38bdf8 90%);
+  -webkit-background-clip: text;
+  color: transparent;
+}
 
-      .hero {
-        min-height: 70vh;
-        padding: 70px 7%;
-      }
+.hero h2 {
+  font-size: clamp(22px,4vw,36px);
+  margin: 20px 0;
+}
 
-      section {
-        padding: 60px 7%;
-      }
-    }
-  </style>
+.hero p {
+  max-width: 620px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.buttons {
+  margin-top: 35px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 13px 25px;
+  border-radius: 12px;
+  font-weight: 700;
+  transition: .3s;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: linear-gradient(100deg,var(--purple),#477fff);
+  color: white;
+}
+
+.btn-outline {
+  border: 1px solid var(--line);
+  color: white;
+}
+
+.btn:hover { transform: translateY(-3px); }
+
+section { padding: 95px 0; }
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-heading span {
+  color: #a78bfa;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  font-size: clamp(30px,5vw,43px);
+  margin: 12px 0;
+}
+
+.section-heading p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: auto;
+}
+
+.about-content {
+  max-width: 800px;
+  text-align: center;
+  margin: auto;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 22px;
+}
+
+.card {
+  background: linear-gradient(145deg,#131f38,#0d1528);
+  border: 1px solid var(--line);
+  padding: 32px;
+  border-radius: 20px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(135,92,255,.6);
+}
+
+.card-icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: rgba(135,92,255,.16);
+  font-size: 25px;
+  margin-bottom: 22px;
+}
+
+.card h3 { margin-bottom: 12px; font-size: 20px; }
+.card p { color: var(--muted); font-size: 14px; }
+
+.product-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 45px;
+  background: linear-gradient(120deg,#151b3c,#10253a);
+  border: 1px solid var(--line);
+  padding: 45px;
+  border-radius: 25px;
+}
+
+.product-visual {
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle,rgba(135,92,255,.3),transparent 65%);
+  border-radius: 20px;
+}
+
+.product-logo {
+  font-size: clamp(40px,8vw,75px);
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 0 35px #875cff;
+}
+
+.product-info h3 {
+  font-size: 36px;
+  margin: 12px 0;
+}
+
+.product-info p {
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.vision {
+  text-align: center;
+  background: linear-gradient(120deg,rgba(135,92,255,.12),rgba(41,182,246,.08));
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.vision h2 {
+  font-size: clamp(28px,5vw,43px);
+  margin-bottom: 18px;
+}
+
+.vision p {
+  color: var(--muted);
+  max-width: 700px;
+  margin: auto;
+}
+
+.contact-box {
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 45px 20px;
+}
+
+.contact-box p {
+  color: var(--muted);
+  margin: 12px 0 25px;
+}
+
+.email-link {
+  color: #a78bfa;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.socials {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 28px;
+}
+
+.socials a {
+  padding: 11px 20px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: white;
+  transition: .3s;
+}
+
+.socials a:hover {
+  background: rgba(135,92,255,.2);
+  border-color: var(--purple);
+}
+
+footer {
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+footer strong { color: white; }
+
+body.ar .hero h1 { letter-spacing: 2px; }
+
+@media(max-width:850px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 78px;
+    left: 0;
+    right: 0;
+    background: #101a30;
+    padding: 25px;
+    flex-direction: column;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-links.open { display: flex; }
+  .menu-btn { display: block; }
+  .cards { grid-template-columns: 1fr; }
+  .product-box { grid-template-columns: 1fr; padding: 25px; }
+  section { padding: 70px 0; }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="logo">NURIO<span>.</span></div>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home">NURIO</a>
 
-    <nav>
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#products">Products</a>
-      <a href="#contact">Contact</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" data-en="Home" data-ar="الرئيسية">Home</a>
+      <a href="#about" data-en="About" data-ar="من نحن">About</a>
+      <a href="#solutions" data-en="Solutions" data-ar="حلولنا">Solutions</a>
+      <a href="#products" data-en="Products" data-ar="منتجاتنا">Products</a>
+      <a href="#contact" data-en="Contact" data-ar="تواصل معنا">Contact</a>
     </nav>
-  </header>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="tag">INNOVATION • TECHNOLOGY • FUTURE</div>
+    <div class="nav-actions">
+      <button class="lang-btn" onclick="toggleLanguage()">العربية</button>
+      <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </div>
+  </div>
+</header>
 
-      <h1>
-        Building a <span>Brighter</span> Future.
-      </h1>
+<main>
 
-      <p>
-        NURIO is a technology company focused on
-        developing innovative digital solutions
-        for education, creativity and a smarter future.
+<section class="hero" id="home">
+  <div class="container hero-content">
+    <span class="tag" data-en="INNOVATION • TECHNOLOGY • FUTURE" data-ar="ابتكار • تكنولوجيا • مستقبل">INNOVATION • TECHNOLOGY • FUTURE</span>
+
+    <h1>NURIO</h1>
+
+    <h2 data-en="Technology for a brighter future." data-ar="التكنولوجيا من أجل مستقبل أكثر إشراقاً.">Technology for a brighter future.</h2>
+
+    <p data-en="We build digital experiences and innovative technology solutions that make life smarter, easier and better." data-ar="نصنع تجارب رقمية وحلولاً تقنية مبتكرة تجعل الحياة أكثر ذكاءً وسهولة وتطوراً.">
+      We build digital experiences and innovative technology solutions that make life smarter, easier and better.
+    </p>
+
+    <div class="buttons">
+      <a href="#solutions" class="btn btn-primary" data-en="Explore Our Solutions" data-ar="اكتشف حلولنا">Explore Our Solutions</a>
+      <a href="#contact" class="btn btn-outline" data-en="Contact Us" data-ar="تواصل معنا">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-heading">
+      <span data-en="WHO WE ARE" data-ar="من نحن">WHO WE ARE</span>
+      <h2 data-en="About NURIO" data-ar="عن NURIO">About NURIO</h2>
+    </div>
+
+    <div class="about-content">
+      <p data-en="NURIO is a technology brand focused on digital innovation, educational technology and smart solutions. Our goal is to turn ideas into useful digital experiences and build technology that creates a positive impact." data-ar="NURIO علامة تقنية تهتم بالابتكار الرقمي والتكنولوجيا التعليمية والحلول الذكية. هدفنا تحويل الأفكار إلى تجارب رقمية مفيدة وصناعة تكنولوجيا تترك أثراً إيجابياً.">
+        NURIO is a technology brand focused on digital innovation, educational technology and smart solutions. Our goal is to turn ideas into useful digital experiences and build technology that creates a positive impact.
       </p>
+    </div>
+  </div>
+</section>
 
-      <a href="#products" class="btn">Explore Our Products</a>
-    </section>
+<section id="solutions">
+  <div class="container">
+    <div class="section-heading">
+      <span data-en="WHAT WE DO" data-ar="ماذا نقدم">WHAT WE DO</span>
+      <h2 data-en="Our Solutions" data-ar="حلولنا">Our Solutions</h2>
+      <p data-en="Technology designed to make a difference." data-ar="تكنولوجيا نصممها لنصنع الفرق.">Technology designed to make a difference.</p>
+    </div>
 
-    <section class="about" id="about">
-      <h2 class="section-title">About NURIO</h2>
-
-      <p>
-        We believe technology should make life
-        better, learning easier and the future
-        brighter. NURIO is building innovative
-        solutions that connect people with
-        meaningful digital experiences.
-      </p>
-    </section>
-
-    <section class="products" id="products">
-      <h2 class="section-title">Our Products</h2>
-
-      <div class="product-card">
-        <h3>NURIO Kids</h3>
-
-        <p>
-          An educational digital experience
-          designed to make learning more
-          interactive, enjoyable and accessible
-          for children.
-        </p>
-
-        <span>Our First Product • Coming Soon</span>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon">💡</div>
+        <h3 data-en="Digital Innovation" data-ar="الابتكار الرقمي">Digital Innovation</h3>
+        <p data-en="Creative digital ideas and modern experiences built around real needs." data-ar="أفكار رقمية إبداعية وتجارب حديثة تلبي الاحتياجات الحقيقية.">Creative digital ideas and modern experiences built around real needs.</p>
       </div>
-    </section>
 
-    <section id="contact">
-      <h2 class="section-title">Contact Us</h2>
+      <div class="card">
+        <div class="card-icon">⚙️</div>
+        <h3 data-en="Technology Solutions" data-ar="الحلول التقنية">Technology Solutions</h3>
+        <p data-en="Smart software and digital solutions that help people and businesses." data-ar="برمجيات وحلول رقمية ذكية تساعد الأفراد والأعمال.">Smart software and digital solutions that help people and businesses.</p>
+      </div>
 
-      <p>
-        Have an idea or want to work with NURIO?
-        We would love to hear from you.
-      </p>
+      <div class="card">
+        <div class="card-icon">🎓</div>
+        <h3 data-en="Educational Technology" data-ar="التكنولوجيا التعليمية">Educational Technology</h3>
+        <p data-en="Learning experiences that inspire curiosity, creativity and growth." data-ar="تجارب تعليمية تلهم الفضول والإبداع والتطور.">Learning experiences that inspire curiosity, creativity and growth.</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-      <p style="margin-top:20px;color:#b7a4ff">
-        NURIO – Technology for a brighter future.
-      </p>
-    </section>
-  </main>
+<section id="products">
+  <div class="container">
+    <div class="section-heading">
+      <span data-en="OUR PRODUCTS" data-ar="منتجاتنا">OUR PRODUCTS</span>
+      <h2 data-en="Built with Purpose" data-ar="منتجات لها هدف">Built with Purpose</h2>
+    </div>
 
-  <footer>
-    © 2026 NURIO. All Rights Reserved.
-  </footer>
+    <div class="product-box">
+      <div class="product-visual">
+        <div class="product-logo">NURIO Kids</div>
+      </div>
+
+      <div class="product-info">
+        <span class="tag">NURIO</span>
+        <h3>NURIO Kids</h3>
+        <p data-en="A children's educational app designed to make learning enjoyable through Arabic, English and mathematics." data-ar="تطبيق تعليمي للأطفال صُمم لجعل التعلم ممتعاً من خلال اللغة العربية والإنجليزية والرياضيات.">
+          A children's educational app designed to make learning enjoyable through Arabic, English and mathematics.
+        </p>
+        <span class="btn btn-outline" data-en="Our First Product" data-ar="منتجنا الأول">Our First Product</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vision">
+  <div class="container">
+    <h2 data-en="A Smarter Future Starts with an Idea." data-ar="المستقبل الأذكى يبدأ بفكرة.">A Smarter Future Starts with an Idea.</h2>
+    <p data-en="We believe technology should empower people, inspire learning and open new possibilities for everyone." data-ar="نؤمن بأن التكنولوجيا يجب أن تمكّن الإنسان، وتلهم التعلم، وتفتح آفاقاً جديدة للجميع.">
+      We believe technology should empower people, inspire learning and open new possibilities for everyone.
+    </p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-heading">
+      <span data-en="GET IN TOUCH" data-ar="تواصل معنا">GET IN TOUCH</span>
+      <h2 data-en="Let's Connect" data-ar="يسعدنا التواصل معكم">Let's Connect</h2>
+    </div>
+
+    <div class="contact-box">
+      <h2 data-en="Connect with NURIO" data-ar="تواصل مع NURIO">Connect with NURIO</h2>
+      <p data-en="For inquiries, ideas and collaboration." data-ar="للاستفسارات والأفكار والتعاون.">For inquiries, ideas and collaboration.</p>
+
+      <a class="email-link" href="mailto:nurio.kids12@gmail.com">nurio.kids12@gmail.com</a>
+
+      <div class="socials">
+        <a href="https://www.facebook.com/profile.php?id=61597645162916" target="_blank" rel="noopener noreferrer">Facebook ↗</a>
+
+        <a href="https://www.instagram.com/nurioofficial2026" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+
+        <a href="mailto:nurio.kids12@gmail.com">Email ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>NURIO</strong>
+    <p>© <span id="year"></span> NURIO. All rights reserved.</p>
+    <p data-en="Technology for a brighter future." data-ar="التكنولوجيا من أجل مستقبل أكثر إشراقاً.">Technology for a brighter future.</p>
+  </div>
+</footer>
+
+<script>
+let currentLanguage = "en";
+
+function toggleLanguage() {
+  currentLanguage = currentLanguage === "en" ? "ar" : "en";
+
+  document.documentElement.lang = currentLanguage;
+  document.body.classList.toggle("ar", currentLanguage === "ar");
+
+  document.querySelectorAll("[data-en]").forEach(element => {
+    element.textContent = element.getAttribute("data-" + currentLanguage);
+  });
+
+  document.querySelector(".lang-btn").textContent =
+    currentLanguage === "en" ? "العربية" : "English";
+}
+
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("open");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("open");
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
 
 </body>
 </html>
