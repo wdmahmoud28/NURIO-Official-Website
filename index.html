@@ -1,1 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NURIO is a technology company building innovative digital solutions for education and a brighter future.">
+  <title>NURIO | Technology for a Brighter Future</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
+    body {
+      font-family: Arial, sans-serif;
+      background: #080d1c;
+      color: white;
+      line-height: 1.6;
+    }
+
+    header {
+      padding: 22px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #202b43;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #fff;
+    }
+
+    .logo span {
+      color: #a78bfa;
+    }
+
+    nav a {
+      color: #d7dcef;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+    }
+
+    .hero {
+      min-height: 80vh;
+      padding: 100px 8%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 80% 30%, #34266a 0, transparent 35%),
+        #080d1c;
+    }
+
+    .tag {
+      color: #b7a4ff;
+      letter-spacing: 3px;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(45px, 8vw, 85px);
+      line-height: 1.1;
+      max-width: 800px;
+    }
+
+    h1 span {
+      color: #a78bfa;
+    }
+
+    .hero p {
+      max-width: 580px;
+      color: #b8c1d6;
+      margin: 25px 0;
+      font-size: 17px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #8464e8;
+      color: white;
+      padding: 14px 27px;
+      border-radius: 8px;
+      text-decoration: none;
+      width: fit-content;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 80px 8%;
+    }
+
+    .section-title {
+      font-size: 35px;
+      margin-bottom: 18px;
+    }
+
+    .about p {
+      color: #b8c1d6;
+      max-width: 700px;
+    }
+
+    .products {
+      background: #10182b;
+    }
+
+    .product-card {
+      margin-top: 30px;
+      padding: 30px;
+      max-width: 500px;
+      background: #19243c;
+      border: 1px solid #303c5b;
+      border-radius: 15px;
+    }
+
+    .product-card h3 {
+      font-size: 25px;
+      color: #b7a4ff;
+    }
+
+    .product-card p {
+      color: #b8c1d6;
+      margin: 12px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #9ca8c0;
+      border-top: 1px solid #202b43;
+    }
+
+    @media(max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      nav a {
+        margin: 0 7px;
+        font-size: 12px;
+      }
+
+      .hero {
+        min-height: 70vh;
+        padding: 70px 7%;
+      }
+
+      section {
+        padding: 60px 7%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">NURIO<span>.</span></div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#products">Products</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="tag">INNOVATION • TECHNOLOGY • FUTURE</div>
+
+      <h1>
+        Building a <span>Brighter</span> Future.
+      </h1>
+
+      <p>
+        NURIO is a technology company focused on
+        developing innovative digital solutions
+        for education, creativity and a smarter future.
+      </p>
+
+      <a href="#products" class="btn">Explore Our Products</a>
+    </section>
+
+    <section class="about" id="about">
+      <h2 class="section-title">About NURIO</h2>
+
+      <p>
+        We believe technology should make life
+        better, learning easier and the future
+        brighter. NURIO is building innovative
+        solutions that connect people with
+        meaningful digital experiences.
+      </p>
+    </section>
+
+    <section class="products" id="products">
+      <h2 class="section-title">Our Products</h2>
+
+      <div class="product-card">
+        <h3>NURIO Kids</h3>
+
+        <p>
+          An educational digital experience
+          designed to make learning more
+          interactive, enjoyable and accessible
+          for children.
+        </p>
+
+        <span>Our First Product • Coming Soon</span>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2 class="section-title">Contact Us</h2>
+
+      <p>
+        Have an idea or want to work with NURIO?
+        We would love to hear from you.
+      </p>
+
+      <p style="margin-top:20px;color:#b7a4ff">
+        NURIO – Technology for a brighter future.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 NURIO. All Rights Reserved.
+  </footer>
+
+</body>
+</html>
